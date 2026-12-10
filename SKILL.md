@@ -44,3 +44,12 @@ Uygulama türüne göre: Capacitor `mobil-paketle`, yerel Compose/Swift `yerel-u
 - Test dosyalarını MediaStore'dan sil: `adb shell content delete --uri content://media/external/images/media --where "_display_name='x'"` (Git Bash'te `MSYS_NO_PATHCONV=1`).
 - Emülatörde `pm clear <paket>`, `/data/local/tmp` kopyalarını sil; telefonda eklediğin test kaydını uygulamadan sil. `wm size/density` ve `font_scale` sıfırla, uçak modunu kapat, `adb forward --remove`.
 - Süreçler: Gradle/Kotlin/Maven daemon (`gradlew --stop`), headless tarayıcı, test node betikleri, sahipsiz süreçler kapanır. Sunucular (oyun/web dev sunucusu), MCP'ler ve başka projelerin süreçleri açık kalır. Alt ajanlara da "bitince kendi süreçlerini kapat" de.
+
+## Skill'i geliştir (her işte geçerli)
+Bu skill'le çalışırken aşağıdakilerden biri olursa işi bitirmeden önce:
+- **Yeni kritik bilgi:** uğraşarak bulunan bir çözüm, tuzak ya da yöntem (birkaç deneme gerektirdiyse, bir dahaki sefere zaman kazandıracaksa).
+- **Çelişki ya da eskime:** skill'deki bir kural gerçekte yanlış çıktı, araç/sürüm değişti, iki skill birbirini tutmuyor, kullanıcı tersini istedi.
+Yap:
+1. Kullanıcıya tek cümleyle bildir: ne bulundu, skill'in neresi değişecek.
+2. Bu SKILL.md'ye (uzunsa `references/` altına) kısa madde olarak yaz: doğru bölüme, tekrar etmeden; çelişkide eski maddeyi düzelt, yanına iki madde bırakma. Başka bir skill'in konusuysa onu güncelle.
+3. Projeye özel ayrıntı (dosya adı, tek seferlik durum) skill'e girmez; genel ders girer.
