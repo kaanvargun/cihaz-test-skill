@@ -18,7 +18,11 @@ Uygulama türüne göre: Capacitor `mobil-paketle`, yerel Compose/Swift `yerel-u
 - Her değişiklikten sonra kur → aç → `adb exec-out screencap -p > x.png` → görüntüye bak.
 - Öğe konumu: `adb shell uiautomator dump` (+ pull) ile bounds; dokunma `adb shell input tap x y` (WebView'da konum = CSS rect × devicePixelRatio).
 - Ekranları tek betikte gez, küçültüp yan yana birleştir (PIL) ve tek seferde bak; tek tek etkileşimli dolanma yok. Ekran görüntüsü yalnız görsel kanıt gerekince.
-- Gerçek veriyle dene: telefondaki uygulama verisini `adb exec-out run-as <paket> cat files/state.json` ile al, emülatöre `adb push ... /data/local/tmp` + `run-as <paket> cp` ile koy (debug APK gerekir). Büyük medyayı `adb pull/push` ile taşı.
+- Gerçek veriyle dene: telefondaki uygulama verisini `adb exec-out run-as <paket> cat files/state.json` ile al, emülatöre `adb push ... /data/local/tmp` + `run-as <paket> cp` ile koy (debug APK gerekir). Büyük medyayı `adb pull/push` ile taşı. adb'nin uygulamanın dış dizinine (`Android/data/<paket>/files`) ittiği dosyayı uygulama okuyamayabilir: `run-as` ile `filesDir`'e kopyala.
+- Görüntü işleme kalitesini çok fotoğrafta ölçmek: arayüzü sürme; yalnız `src/debug`'a dışa açık bir BroadcastReceiver koy (filesDir/girdi → ayar setleri uygula → filesDir/çıktı, logcat'e "BITTI"), `am broadcast` ile tetikle, çıktıları PIL ile kırpıp yan yana koy. Release'e girmez.
+- Mesaj çubuğundaki (snackbar) onay düğmesi: `uiautomator dump` ~2 sn sürer, çubuk o arada kapanabilir. Önce bir kez tetikleyip düğmenin bounds'unu al, sonra yeniden tetikle ve dump'sız hemen dokun.
+
+- `input swipe` ekran kenarından (x < ~80 ya da x > genişlik−80) başlarsa sistem geri hareketi sayılır ve uygulamadan çıkar: kaydırıcı uçlarına giderken kenardan 100 px içeride kal. Aralıklı görsel hatayı (ör. yarım çizilen tuval) tek denemeyle eleme: aynı açılışı betikte 10+ kez tekrarla, ekran görüntüsünden piksel sayarak oranı ölç; düzeltmeden sonra da aynı sayıda tekrarla.
 - `input swipe` ekran kenarından (x < ~80 ya da x > genişlik−80) başlarsa sistem geri hareketi sayılır ve uygulamadan çıkar: kaydırıcı uçlarına giderken kenardan 100 px içeride kal. Aralıklı görsel hatayı (ör. yarım çizilen tuval) tek denemeyle eleme: aynı açılışı betikte 10+ kez tekrarla, ekran görüntüsünden piksel sayarak oranı ölç; düzeltmeden sonra da aynı sayıda tekrarla.
 
 ## 3. Emülatörde iPhone/iPad ölçü matrisi
