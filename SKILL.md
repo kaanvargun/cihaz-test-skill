@@ -22,6 +22,9 @@ Uygulama türüne göre: Capacitor `mobil-paketle`, yerel Compose/Swift `yerel-u
 - Görüntü işleme kalitesini çok fotoğrafta ölçmek: arayüzü sürme; yalnız `src/debug`'a dışa açık bir BroadcastReceiver koy (filesDir/girdi → ayar setleri uygula → filesDir/çıktı, logcat'e "BITTI"), `am broadcast` ile tetikle, çıktıları PIL ile kırpıp yan yana koy. Release'e girmez.
 - Mesaj çubuğundaki (snackbar) onay düğmesi: `uiautomator dump` ~2 sn sürer, çubuk o arada kapanabilir. Önce bir kez tetikleyip düğmenin bounds'unu al, sonra yeniden tetikle ve dump'sız hemen dokun.
 
+- Emülatörü başka bir oturum da kullanıyor olabilir (ön planda yabancı uygulama, emülatör kendiliğinden kapanıyor): araya girme; `avdmanager create avd -n <Proje>Test -k "<aynı sistem imajı>"` ile ayrı AVD aç, `-port 5556` ile başlat, her komuta `adb -s emulator-5556` (aynı AVD'nin ikinci örneği `-read-only` ister, o da ilki read-only değilse açılmaz).
+- `logcat -s TAG:W TAG:E` yazma: aynı etiketin ikinci filtresi birinciyi ezer, yalnız E görünür; `-s TAG:W` yeter (E'yi de içerir).
+- Video testi: ffmpeg `-display_rotation` saat yönünün TERSİ, Android `KEY_ROTATION` saat yönü; döndürmeyi "ffmpeg'in gösterdiği = uygulamanın çıktısı" diye karşılaştır. imageio-ffmpeg paketindeki ffmpeg.exe kurulum gerektirmez.
 - `input swipe` ekran kenarından (x < ~80 ya da x > genişlik−80) başlarsa sistem geri hareketi sayılır ve uygulamadan çıkar: kaydırıcı uçlarına giderken kenardan 100 px içeride kal. Aralıklı görsel hatayı (ör. yarım çizilen tuval) tek denemeyle eleme: aynı açılışı betikte 10+ kez tekrarla, ekran görüntüsünden piksel sayarak oranı ölç; düzeltmeden sonra da aynı sayıda tekrarla.
 
 ## 3. Emülatörde iPhone/iPad ölçü matrisi
